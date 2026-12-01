@@ -139,6 +139,3 @@ button:disabled { cursor: not-allowed; }
 
 /* Separa as salas com a mesma linha usada entre serviços especiais. */
 #scheduleBody tr:not(.service-shift-row):not(:first-child)>*{border-top:2px solid var(--navy)}
-
-/* Identidade institucional nos pontos principais do sistema. */
-.medradius-logo{display:inline-flex;align-items:center;flex:none;line-height:0}.medradius-logo img{display:block;width:118px;height:auto;max-height:48px;object-fit:contain}.medradius-logo-dark{display:none!important}.dark .medradius-logo-light{display:none!important}.dark .medradius-logo-dark{display:block!important}.login-box .brand{margin-bottom:20px}.login-institution{margin-bottom:42px;display:flex;align-items:center}.login-institution .medradius-logo img{width:145px;max-height:58px}.top-actions>.medradius-logo{border-right:1px solid var(--line);padding-right:16px;margin-right:8px}.top-actions>.medradius-logo img{width:105px;max-height:42px}@media(max-width:720px){.login-box .brand{margin-bottom:18px}.login-institution{margin-bottom:38px}.top-actions>.medradius-logo{padding-right:9px;margin-right:0}.top-actions>.medradius-logo img{width:78px;max-height:34px}}@media(max-width:390px){.top-actions{gap:4px}.top-actions>.medradius-logo img{width:64px}.top-actions>.medradius-logo{padding-right:7px}}
