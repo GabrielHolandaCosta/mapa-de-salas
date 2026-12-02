@@ -73,6 +73,27 @@ button:not(.cell-button), a.secondary {
     border-color 180ms ease, color 180ms ease, opacity 180ms ease;
 }
 
+/* Mantém colunas e textos dentro dos cartões em qualquer largura de tela. */
+@media (max-width: 1050px) {
+  .mobile-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mobile-day, .mobile-day .cell-button, .service-mobile-shifts section { min-width: 0; }
+  .mobile-day .cell-button { max-width: 100%; }
+  .mobile-day .identity, .mobile-day .details { min-width: 0; width: 100%; }
+  .mobile-day .identity .name, .mobile-day .specialty { min-width: 0; }
+  .service-mobile-shifts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .service-mobile-shifts { grid-template-columns: minmax(0, 1fr); }
+  .modal { max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .modal-head, .drawer-head { gap: 12px; }
+  .modal-head > div, .drawer-head > div { min-width: 0; }
+  .modal-head .close, .drawer-head .close { flex: none; }
+  .modal-actions > button { min-height: 44px; }
+  .user-main, .user-name, .users-title > div { min-width: 0; }
+  .users-title { gap: 12px; }
+  .users-title > span { flex: none; text-align: right; }
+}
+
 @media (hover: hover) and (pointer: fine) {
   button:not(.cell-button):not(:disabled):hover, a.secondary:hover {
     transform: translateY(-2px);
