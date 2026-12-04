@@ -39,8 +39,11 @@ try {
     await page.close();
   }
   const page=await browser.newPage({viewport:{width:390,height:844}});
+  let writeRequests=0;
   await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
+    if(url.pathname==='/api/assignments'&&route.request().method()==='GET'){const weekday=Number(url.searchParams.get('weekday'));return route.fulfill({json:{rows:Array.from({length:44},(_,i)=>({id:`${weekday}-${i}`,room:Math.floor(i/2)+1,weekday,shift:i%2?'TARDE':'MANHA',status:'LIVRE',version:1}))}})}
+    if(url.pathname.startsWith('/api/assignments')&&route.request().method()!=='GET'){writeRequests++;return route.fulfill({json:{}})}
     if(url.pathname==='/api/auth/me')return route.fulfill({json:{user:{id:'admin',name:'Admin',username:'admin',role:'ADMIN',units:['MANGABEIRAS','GRUTA'],reception12:true,helpSeen:true},instanceId:'test'}});
     if(url.pathname==='/api/users')return route.fulfill({json:{rows:[{id:'rafaela',name:'Rafaela',username:'rafaela',role:'EDITOR',active:true,accessMangabeiras:true,accessGruta:false,accessReception12:true},{id:'waleska',name:'Waleska',username:'waleska',role:'EDITOR',active:true,accessMangabeiras:true,accessGruta:true,accessReception12:true}]}});
     if(url.pathname.startsWith('/api/'))return route.fulfill({json:{rows:[],instanceId:'test'}});
@@ -60,6 +63,30 @@ try {
   assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessGruta"]').isChecked(),false);
   assert.equal(await page.locator('[data-user="waleska"] [data-access="accessGruta"]').isChecked(),true);
   assert.equal(await page.locator('[data-user="waleska"] [data-access="accessReception12"]').isChecked(),true);
+  await page.getByRole('button',{name:'Testar permissões'}).click();
+  await page.locator('.preview-form select[name="role"]').selectOption('EDITOR');
+  await page.locator('.preview-form button[type="submit"]').click();
+  assert.equal(await page.locator('.preview-banner').isVisible(),true);
+  assert.equal(await page.locator('[data-unit="GRUTA"]').count(),0);
+  await page.getByRole('button',{name:'Recepção 1/2'}).click();
+  await page.locator('#mobileSchedule [data-cell]').first().click();
+  await page.locator('#fieldProfessional').fill('Teste');
+  await page.locator('#cellForm button[type="submit"]').click();
+  assert.equal(writeRequests,0);
+  assert.match(await page.locator('#toast').textContent(),/nenhuma alteração é salva/i);
+  await page.locator('#cellDialog [data-close="cellDialog"]').click();
+  await page.locator('.preview-banner button').click();
+  assert.equal(await page.locator('#adminPage').isVisible(),true);
+  assert.equal(await page.locator('.preview-banner').isVisible(),false);
+  await page.getByRole('button',{name:'Testar permissões'}).click();
+  await page.locator('.preview-form select[name="role"]').selectOption('VIEWER');
+  await page.locator('.preview-form input[name="mangabeiras"]').uncheck();
+  await page.locator('.preview-form input[name="gruta"]').check();
+  await page.locator('.preview-form button[type="submit"]').click();
+  assert.equal(await page.locator('[data-unit="MANGABEIRAS"]').count(),0);
+  assert.equal(await page.locator('[data-unit="GRUTA"]').isVisible(),true);
+  await page.locator('.preview-banner button').click();
+  assert.equal(await page.locator('#adminPage').isVisible(),true);
   if(process.env.MAPA_SCREENSHOT)await page.screenshot({path:process.env.MAPA_SCREENSHOT,fullPage:true});
   await page.close();
   console.log('Navegação e permissões verificadas em desktop e celular.');
