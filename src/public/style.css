@@ -185,6 +185,15 @@ button:disabled { cursor: not-allowed; }
 .access-card input,.unit-permissions input { width:16px; height:16px; padding:0; margin:0; flex:none; accent-color:var(--teal); }
 .access-unit > span,.access-area > span { display:block; min-width:0; font-size:12px; font-weight:800; }.access-unit small,.access-area small { display:block; margin-top:3px; color:var(--muted); font-size:10px; font-weight:500; }
 .access-children { margin-left:15px; padding-left:12px; border-left:2px solid var(--line); }.access-area { background:transparent; }
+.access-unit-row { display:flex; align-items:stretch; gap:4px; border-radius:9px; background:var(--card); }
+.access-unit-row .access-unit { flex:1; min-width:0; background:transparent; }
+.access-toggle { display:grid; place-items:center; flex:none; width:38px; min-height:38px; padding:0; border:0; border-radius:9px; background:transparent; color:var(--muted); }
+.access-toggle:hover { background:var(--paper); color:var(--teal); }
+.access-toggle svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .18s ease; }
+.access-toggle[aria-expanded="true"] svg { transform:rotate(180deg); }
+.access-children[hidden] { display:none; }
+.access-empty { margin:0; padding:10px; font-size:11px; line-height:1.4; color:var(--muted); }
+.unit-permissions .access-unit-row { background:var(--card); }
 .unit-permissions .new-area { margin-left:16px; padding-left:12px; border-left:2px solid var(--line); }
 .access-card input:disabled { opacity:.6; }.access-card label:has(input:disabled) { opacity:.7; cursor:default; }
 @media(max-width:700px){.user-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'identity state' 'permission permission' 'access access' 'actions actions'}.user-access{grid-area:permission}.user-row > .status-active{position:static;justify-self:end}.user-main{padding-right:0}.user-actions{grid-area:actions}}
