@@ -174,3 +174,18 @@ button:disabled { cursor: not-allowed; }
 #logsBtn[hidden] { display:none; }
 #logsBtn svg { display:block; flex:none; }
 @media(max-width:480px){.reception-choice{width:100%;min-width:0}.unit-empty{padding:20px}}
+
+/* Permissões agrupadas por unidade e área. */
+.user-row { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'identity state' 'permission actions' 'access access'; align-items:center; }
+.user-row .access-card { grid-area:access; }
+.access-card { display:grid; gap:8px; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--paper); min-width:0; }
+.access-card-head { display:flex; justify-content:space-between; gap:8px; align-items:center; color:var(--muted); }
+.access-card-head span { font-size:10px; letter-spacing:.1em; font-weight:850; }.access-card-head small { font-size:10px; }
+.access-unit,.access-area { display:flex; gap:9px; align-items:center; padding:8px 10px; border-radius:9px; background:var(--card); color:var(--text); cursor:pointer; }
+.access-card input,.unit-permissions input { width:16px; height:16px; padding:0; margin:0; flex:none; accent-color:var(--teal); }
+.access-unit > span,.access-area > span { display:block; min-width:0; font-size:12px; font-weight:800; }.access-unit small,.access-area small { display:block; margin-top:3px; color:var(--muted); font-size:10px; font-weight:500; }
+.access-children { margin-left:15px; padding-left:12px; border-left:2px solid var(--line); }.access-area { background:transparent; }
+.unit-permissions .new-area { margin-left:16px; padding-left:12px; border-left:2px solid var(--line); }
+.access-card input:disabled { opacity:.6; }.access-card label:has(input:disabled) { opacity:.7; cursor:default; }
+@media(max-width:700px){.user-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'identity state' 'permission permission' 'access access' 'actions actions'}.user-access{grid-area:permission}.user-row > .status-active{position:static;justify-self:end}.user-main{padding-right:0}.user-actions{grid-area:actions}}
+@media(max-width:380px){.access-card-head{align-items:flex-start;flex-direction:column}.user-row{grid-template-areas:'identity identity' 'state state' 'permission permission' 'access access' 'actions actions'}.user-row > .status-active{justify-self:start}}
