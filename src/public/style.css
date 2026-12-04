@@ -175,6 +175,14 @@ button:disabled { cursor: not-allowed; }
 #logsBtn svg { display:block; flex:none; }
 @media(max-width:480px){.reception-choice{width:100%;min-width:0}.unit-empty{padding:20px}}
 
+/* Prévia visual de permissões sem alterar a conta administradora. */
+.preview-start{margin-top:16px;color:var(--teal);border-color:color-mix(in srgb,var(--teal) 40%,var(--line))}
+.preview-dialog{max-width:510px;max-height:calc(100dvh - 28px);overflow:auto}
+.preview-form{display:grid;gap:16px}.preview-form .modal-head{margin-bottom:0}.preview-description{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.preview-options{display:grid;gap:12px;margin:0;padding:14px;border:1px solid var(--line);border-radius:12px}.preview-options legend{padding:0 5px;font-size:12px;font-weight:800}.preview-options label{display:flex;align-items:center;gap:9px;color:var(--text)}.preview-options input{width:17px;height:17px;margin:0;padding:0;accent-color:var(--teal)}.preview-options .preview-subarea{margin-left:17px;padding-left:12px;border-left:2px solid var(--line)}.preview-error{color:var(--danger);font-size:12px;margin:0}.preview-error:empty{display:none}.preview-form .modal-actions{justify-content:flex-end;margin-top:0}
+.preview-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(24px,calc((100vw - 1432px)/2));background:#e6f4f1;color:#123e38;border-bottom:1px solid #b6ddd4}.preview-banner[hidden]{display:none}.preview-banner div{display:grid;gap:3px}.preview-banner strong{font-size:13px}.preview-banner span{font-size:11px}.preview-banner button{flex:none;padding:9px 12px;border:1px solid #8cc5b9;border-radius:9px;background:#fff;color:#075a50;font-weight:800}.dark .preview-banner{background:#143a35;color:#d4f7ee;border-color:#286157}.dark .preview-banner button{background:#18332f;color:#b9f3e3;border-color:#4e887c}
+@media(max-width:480px){.preview-banner{padding:10px 14px}.preview-banner span{line-height:1.35}.preview-banner button{font-size:12px}.preview-dialog>form{padding:20px}}
+
 /* Permissões agrupadas por unidade e área. */
 .user-row { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'identity state' 'permission actions' 'access access'; align-items:center; }
 .user-row .access-card { grid-area:access; }
