@@ -47,7 +47,16 @@ try {
     try{const file=path.resolve('src/public',url.pathname==='/'?'index.html':'.'+url.pathname);const body=await readFile(file);return route.fulfill({body,contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'})[path.extname(file)]||'application/octet-stream'})}catch{return route.fulfill({status:404})}
   });
   await page.goto('http://mock.local/');await page.locator('#adminPage:not([hidden])').waitFor();
-  await page.locator('[data-user="rafaela"] [data-access="accessReception12"]').waitFor();
+  await page.locator('[data-user="rafaela"] [data-expand="rafaela:mangabeiras"]').waitFor();
+  assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessReception12"]').isVisible(),false);
+  await page.locator('[data-user="rafaela"] [data-expand="rafaela:mangabeiras"]').click();
+  assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessReception12"]').isVisible(),true);
+  await page.locator('[data-user="rafaela"] [data-expand="rafaela:mangabeiras"]').click();
+  assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessReception12"]').isVisible(),false);
+  await page.locator('[data-expand="new:mangabeiras"]').click();
+  assert.equal(await page.locator('#newReception12').isVisible(),true);
+  await page.locator('[data-expand="new:gruta"]').click();
+  assert.equal(await page.locator('.unit-permissions .access-empty').isVisible(),true);
   assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessGruta"]').isChecked(),false);
   assert.equal(await page.locator('[data-user="waleska"] [data-access="accessGruta"]').isChecked(),true);
   assert.equal(await page.locator('[data-user="waleska"] [data-access="accessReception12"]').isChecked(),true);
