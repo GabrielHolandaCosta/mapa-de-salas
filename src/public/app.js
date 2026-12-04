@@ -4,6 +4,8 @@ import { setupHelp } from './help.js?v=4';
 import { historyDetails } from './history-details.js?v=1';
 const $=s=>document.querySelector(s==='#shiftSwitch'?'.shift-switch':s), $$=s=>[...document.querySelectorAll(s)];
 const roomMark='<img src="/favicon.svg?v=2" alt="" width="40" height="40" style="display:block;width:100%;height:100%;border-radius:inherit">';
+$('#logsBtn').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3.5V8h4.5"/><path d="M12 7v5l3 2"/></svg>';
+$('#logsBtn').setAttribute('aria-label','Histórico de alterações');
 $$('.brand-icon').forEach(icon=>{icon.innerHTML=roomMark;icon.setAttribute('aria-hidden','true')});
 const days=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const services={18:'ECO',19:'MAPA / HOLTER',20:'ECG',21:'T. ERGO / ESPIRO',22:'EEG'};
