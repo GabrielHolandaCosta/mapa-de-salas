@@ -17,6 +17,7 @@ model User {
   helpSeenAt DateTime?
   accessMangabeiras Boolean @default(true)
   accessGruta Boolean @default(false)
+  accessReception12 Boolean @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   audits Audit[]
