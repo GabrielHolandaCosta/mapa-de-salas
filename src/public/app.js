@@ -2,7 +2,7 @@ import { setupExportDialog } from './export-dialog.js?v=2';
 import { printMap } from './print-map.js?v=2';
 import { setupHelp } from './help.js?v=7';
 import { historyDetails } from './history-details.js?v=1';
-import { accessMarkup, setupNewAccess, bindAccess } from './access-controls.js?v=2';
+import { accessMarkup, setupNewAccess, bindAccess } from './access-controls.js?v=3';
 import { createPreviewControls } from './preview.js?v=1';
 const $=s=>document.querySelector(s==='#shiftSwitch'?'.shift-switch':s), $$=s=>[...document.querySelectorAll(s)];
 const roomMark='<img src="/favicon.svg?v=2" alt="" width="40" height="40" style="display:block;width:100%;height:100%;border-radius:inherit">';

@@ -73,10 +73,12 @@ try {
   assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessReception12"]').isVisible(),false);
   await page.locator('[data-user="rafaela"] [data-expand="rafaela:mangabeiras"]').click();
   assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessReception12"]').isVisible(),true);
+  assert.match(await page.locator('[data-user="rafaela"] .access-area').textContent(),/Recepção 1\/2 · 3º piso/);
   await page.locator('[data-user="rafaela"] [data-expand="rafaela:mangabeiras"]').click();
   assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessReception12"]').isVisible(),false);
   await page.locator('[data-expand="new:mangabeiras"]').click();
   assert.equal(await page.locator('#newReception12').isVisible(),true);
+  assert.match(await page.locator('#newReception12').locator('..').textContent(),/3º piso/);
   await page.locator('[data-expand="new:gruta"]').click();
   assert.equal(await page.locator('.unit-permissions .access-empty').isVisible(),true);
   assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessGruta"]').isChecked(),false);
