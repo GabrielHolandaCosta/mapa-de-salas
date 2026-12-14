@@ -62,6 +62,7 @@ try {
   await page.goto('http://mock.local/');await page.locator('#adminPage:not([hidden])').waitFor();
   await page.getByRole('button',{name:'Ver mapa'}).click();
   await page.getByRole('button',{name:'Recepção 1/2, 3º piso'}).click();
+  assert.ok(await page.locator('#mobileSchedule [data-clear-row]:visible').count()>0);
   assert.equal(await page.locator('#helpButton').isVisible(),true);
   await page.locator('#helpButton').click();
   assert.equal(await page.locator('.tour-panel').isVisible(),true);
@@ -94,6 +95,7 @@ try {
   assert.equal(await page.locator('.preview-banner').isVisible(),true);
   assert.equal(await page.locator('[data-unit="GRUTA"]').count(),0);
   await page.getByRole('button',{name:'Recepção 1/2, 3º piso'}).click();
+  assert.equal(await page.locator('[data-clear-row]:visible').count(),0);
   await page.locator('#helpButton').click();
   while(!/Veja os detalhes/.test(await page.locator('.tour-panel h2').textContent()))await page.locator('.tour-next').click();
   assert.equal(await page.locator('#cellDialog').evaluate(dialog=>dialog.open),true);
