@@ -59,6 +59,8 @@ try {
     try{const file=path.resolve('src/public',url.pathname==='/'?'index.html':'.'+url.pathname);const body=await readFile(file);return route.fulfill({body,contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'})[path.extname(file)]||'application/octet-stream'})}catch{return route.fulfill({status:404})}
   });
   await page.goto('http://mock.local/');await page.locator('#adminPage:not([hidden])').waitFor();
+  await page.locator('[data-user="rafaela"] .user-expand').click();
+  await page.locator('[data-user="waleska"] .user-expand').click();
   await page.locator('[data-user="rafaela"] [data-expand="rafaela:mangabeiras"]').waitFor();
   assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessReception12"]').isVisible(),false);
   await page.locator('[data-user="rafaela"] [data-expand="rafaela:mangabeiras"]').click();
@@ -72,6 +74,10 @@ try {
   assert.equal(await page.locator('[data-user="rafaela"] [data-access="accessGruta"]').isChecked(),false);
   assert.equal(await page.locator('[data-user="waleska"] [data-access="accessGruta"]').isChecked(),true);
   assert.equal(await page.locator('[data-user="waleska"] [data-access="accessReception12"]').isChecked(),true);
+  await page.locator('.users-search input').fill('rafa');
+  assert.equal(await page.locator('[data-user="rafaela"]').isVisible(),true);
+  assert.equal(await page.locator('[data-user="waleska"]').isVisible(),false);
+  await page.locator('.users-search input').fill('');
   await page.getByRole('button',{name:'Testar permissões'}).click();
   await page.locator('.preview-form select[name="role"]').selectOption('EDITOR');
   await page.locator('.preview-form button[type="submit"]').click();
