@@ -1,6 +1,6 @@
 import { setupExportDialog } from './export-dialog.js?v=2';
 import { printMap } from './print-map.js?v=2';
-import { setupHelp } from './help.js?v=4';
+import { setupHelp } from './help.js?v=5';
 import { historyDetails } from './history-details.js?v=1';
 import { accessMarkup, setupNewAccess, bindAccess } from './access-controls.js?v=2';
 import { createPreviewControls } from './preview.js?v=1';

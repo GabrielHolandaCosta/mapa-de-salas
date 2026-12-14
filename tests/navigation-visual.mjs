@@ -25,6 +25,15 @@ try {
       await page.getByRole('button',{name:'Recepção 1/2'}).click();
       assert.equal(await page.locator('.area-switch').isVisible(),true);
       assert.equal(await page.locator('[data-area="SERVICES"]').isVisible(),true);
+      await page.locator('#helpButton').click();
+      assert.equal(await page.locator('.tour-panel').isVisible(),true);
+      await page.locator('.tour-highlight').waitFor({state:'visible'});
+      assert.equal(await page.locator('.tour-highlight').isVisible(),true);
+      const total=Number((await page.locator('.tour-count').textContent()).match(/DE (\d+)/)[1]);
+      for(let i=1;i<total;i++)await page.locator('.tour-next').click();
+      assert.match(await page.locator('.tour-panel h2').textContent(),/tema/i);
+      await page.locator('.tour-next').click();
+      assert.equal(await page.locator('.tour-panel').isVisible(),false);
     }
     if(units.includes('MANGABEIRAS') && !reception12){
       assert.equal(await page.getByRole('button',{name:'Recepção 1/2'}).count(),0);
@@ -69,6 +78,12 @@ try {
   assert.equal(await page.locator('.preview-banner').isVisible(),true);
   assert.equal(await page.locator('[data-unit="GRUTA"]').count(),0);
   await page.getByRole('button',{name:'Recepção 1/2'}).click();
+  await page.locator('#helpButton').click();
+  while(!/Veja os detalhes/.test(await page.locator('.tour-panel h2').textContent()))await page.locator('.tour-next').click();
+  assert.equal(await page.locator('#cellDialog').evaluate(dialog=>dialog.open),true);
+  assert.equal(await page.locator('.tour-panel').isVisible(),true);
+  await page.locator('.tour-close').click();
+  assert.equal(await page.locator('#cellDialog').evaluate(dialog=>dialog.open),false);
   await page.locator('#mobileSchedule [data-cell]').first().click();
   await page.locator('#fieldProfessional').fill('Teste');
   await page.locator('#cellForm button[type="submit"]').click();
