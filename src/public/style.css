@@ -215,3 +215,26 @@ button:disabled { cursor: not-allowed; }
 .user-row:not(.user-expanded) .user-access,.user-row:not(.user-expanded) .user-actions,.user-row:not(.user-expanded) .access-card{display:none}
 .user-expand{grid-area:expand;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font-size:11px;font-weight:800}.user-expand svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}.user-expand[aria-expanded="true"] svg{transform:rotate(180deg)}
 @media(max-width:700px){.user-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'identity expand' 'state state' 'permission permission' 'access access' 'actions actions'}.user-row>.status-active{position:static;justify-self:start}.user-main{padding:0}.user-actions{grid-area:actions}}
+
+/* Ajusta a edição à altura disponível e mantém as ações acessíveis. */
+#cellDialog { width:min(900px,calc(100vw - 28px)); max-width:none; max-height:calc(100dvh - 24px); overflow:auto; }
+#cellForm { padding:clamp(14px,2.5vh,24px); }
+#cellForm .modal-head { margin-bottom:clamp(10px,2vh,20px); }
+#cellForm .form-grid { gap:clamp(8px,1.5vh,15px) 16px; }
+#cellForm .form-grid label { gap:5px; }
+#cellForm .form-grid input:not([type="checkbox"]),#cellForm .form-grid select { min-height:40px; padding:9px 12px; }
+#cellForm .detail-flags label { padding:8px 10px; }
+#cellForm textarea { min-height:54px; height:clamp(54px,9vh,76px); resize:vertical; }
+#cellForm .last-edit { margin-top:10px; padding:8px 12px; }
+#cellForm .modal-actions { position:sticky; bottom:0; z-index:1; margin:12px -4px -4px; padding:8px 4px 4px; background:var(--card); }
+@media (min-width:721px) and (max-height:750px) {
+  #cellDialog { width:min(1050px,calc(100vw - 28px)); }
+  #cellForm .form-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #cellForm .detail-flags { grid-column:span 2; }
+  #cellForm .form-grid > label.full { grid-column:span 3; }
+}
+@media (max-width:720px) {
+  #cellDialog { width:calc(100vw - 16px); max-height:calc(100dvh - 16px); }
+  #cellForm .modal-actions { justify-content:flex-end; }
+  #cellForm .modal-actions button { flex:1 1 auto; }
+}

@@ -101,6 +101,8 @@ try {
   await page.locator('.tour-close').click();
   assert.equal(await page.locator('#cellDialog').evaluate(dialog=>dialog.open),false);
   await page.locator('#mobileSchedule [data-cell]').first().click();
+  const mobileSave=await page.locator('#cellForm button[type="submit"]').boundingBox();
+  assert.ok(mobileSave && mobileSave.y>=0 && mobileSave.y+mobileSave.height<=844,'Ações devem permanecer visíveis no celular');
   await page.locator('#fieldProfessional').fill('Teste');
   await page.locator('#cellForm button[type="submit"]').click();
   assert.equal(writeRequests,0);
@@ -109,6 +111,17 @@ try {
   await page.locator('.preview-banner button').click();
   assert.equal(await page.locator('#adminPage').isVisible(),true);
   assert.equal(await page.locator('.preview-banner').isVisible(),false);
+  await page.setViewportSize({width:1366,height:620});
+  await page.getByRole('button',{name:'Testar permissões'}).click();
+  await page.locator('.preview-form select[name="role"]').selectOption('EDITOR');
+  await page.locator('.preview-form button[type="submit"]').click();
+  await page.getByRole('button',{name:'Recepção 1/2, 3º piso'}).click();
+  await page.locator('#scheduleBody [data-cell]').first().click();
+  const desktopLayout=await page.locator('#cellDialog').evaluate(el=>({scroll:el.scrollHeight,client:el.clientHeight}));
+  assert.ok(desktopLayout.scroll<=desktopLayout.client+1,'Formulário deve caber em tela baixa de computador');
+  await page.locator('#cellDialog [data-close="cellDialog"]').click();
+  await page.locator('.preview-banner button').click();
+  await page.setViewportSize({width:390,height:844});
   await page.getByRole('button',{name:'Testar permissões'}).click();
   await page.locator('.preview-form select[name="role"]').selectOption('VIEWER');
   await page.locator('.preview-form input[name="mangabeiras"]').uncheck();
