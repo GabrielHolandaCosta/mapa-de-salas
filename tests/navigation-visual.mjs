@@ -59,6 +59,13 @@ try {
     try{const file=path.resolve('src/public',url.pathname==='/'?'index.html':'.'+url.pathname);const body=await readFile(file);return route.fulfill({body,contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'})[path.extname(file)]||'application/octet-stream'})}catch{return route.fulfill({status:404})}
   });
   await page.goto('http://mock.local/');await page.locator('#adminPage:not([hidden])').waitFor();
+  await page.getByRole('button',{name:'Ver mapa'}).click();
+  await page.getByRole('button',{name:'Recepção 1/2'}).click();
+  assert.equal(await page.locator('#helpButton').isVisible(),true);
+  await page.locator('#helpButton').click();
+  assert.equal(await page.locator('.tour-panel').isVisible(),true);
+  await page.locator('.tour-close').click();
+  await page.getByRole('button',{name:'Administração',exact:true}).click();
   await page.locator('[data-user="rafaela"] .user-expand').click();
   await page.locator('[data-user="waleska"] .user-expand').click();
   await page.locator('[data-user="rafaela"] [data-expand="rafaela:mangabeiras"]').waitFor();

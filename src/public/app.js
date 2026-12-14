@@ -1,6 +1,6 @@
 import { setupExportDialog } from './export-dialog.js?v=2';
 import { printMap } from './print-map.js?v=2';
-import { setupHelp } from './help.js?v=5';
+import { setupHelp } from './help.js?v=6';
 import { historyDetails } from './history-details.js?v=1';
 import { accessMarkup, setupNewAccess, bindAccess } from './access-controls.js?v=2';
 import { createPreviewControls } from './preview.js?v=1';
@@ -112,7 +112,7 @@ openAdminButton.type='button';openAdminButton.className='admin-map-button';openA
 openAdminButton.onclick=async()=>{history.replaceState({},'', '/admin');await showAdmin()};
 $('#workspace .top-actions').prepend(openAdminButton);
 const showWorkspaceWithAdminNavigation=showWorkspace;
-showWorkspace=async()=>{openAdminButton.hidden=state.user?.role!=='ADMIN';await showWorkspaceWithAdminNavigation();const helpButton=$('#helpButton');if(helpButton)helpButton.hidden=state.user?.role==='ADMIN'};
+showWorkspace=async()=>{openAdminButton.hidden=state.user?.role!=='ADMIN';await showWorkspaceWithAdminNavigation()};
 let realAdministrator=null;
 const previewControls=createPreviewControls({
   async start(selection){realAdministrator=state.user;state.preview=true;state.user={...realAdministrator,...selection,helpSeen:true};state.selected=null;await showWorkspace();previewControls.show()},
