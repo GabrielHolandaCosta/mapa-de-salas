@@ -20,14 +20,14 @@ export function accessMarkup(user) {
   const checked = value => value ? 'checked' : '';
   return `<div class="access-card" data-access-card>
     <div class="access-card-head"><span>ACESSO POR UNIDADE</span><small>${admin?'Acesso completo':'Personalize as áreas'}</small></div>
-    ${unitRow('Mangabeiras',`<input type="checkbox" data-access="accessMangabeiras" ${checked(admin||user.accessMangabeiras)} ${admin?'disabled':''}>`,`<label class="access-area"><input type="checkbox" data-access="accessReception12" ${checked(admin||user.accessReception12)} ${admin||!user.accessMangabeiras?'disabled':''}><span>Recepção 1/2 · 3º piso<small>Salas 01–17 e serviços especiais</small></span></label>`,`${user.id}:mangabeiras`)}
     ${unitRow('Gruta',`<input type="checkbox" data-access="accessGruta" ${checked(admin||user.accessGruta)} ${admin?'disabled':''}>`,'<p class="access-empty">Sem áreas disponíveis por enquanto</p>',`${user.id}:gruta`)}
+    ${unitRow('Mangabeiras',`<input type="checkbox" data-access="accessMangabeiras" ${checked(admin||user.accessMangabeiras)} ${admin?'disabled':''}>`,`<label class="access-area"><input type="checkbox" data-access="accessReception12" ${checked(admin||user.accessReception12)} ${admin||!user.accessMangabeiras?'disabled':''}><span>Recepção 1/2 · 3º piso<small>Salas 01–17 e serviços especiais</small></span></label>`,`${user.id}:mangabeiras`)}
   </div>`;
 }
 
 export function setupNewAccess() {
   const group=document.querySelector('.unit-permissions');
-  group.innerHTML='<legend>Acesso por unidade</legend>'+unitRow('Mangabeiras','<input id="newMangabeiras" type="checkbox" checked>','<label class="access-area"><input id="newReception12" type="checkbox" checked><span>Recepção 1/2 · 3º piso</span></label>','new:mangabeiras')+unitRow('Gruta','<input id="newGruta" type="checkbox">','<p class="access-empty">Sem áreas disponíveis por enquanto</p>','new:gruta');
+  group.innerHTML='<legend>Acesso por unidade</legend>'+unitRow('Gruta','<input id="newGruta" type="checkbox">','<p class="access-empty">Sem áreas disponíveis por enquanto</p>','new:gruta')+unitRow('Mangabeiras','<input id="newMangabeiras" type="checkbox" checked>','<label class="access-area"><input id="newReception12" type="checkbox" checked><span>Recepção 1/2 · 3º piso</span></label>','new:mangabeiras');
   bindExpansion(group);
   const unit=group.querySelector('#newMangabeiras'), area=group.querySelector('#newReception12');
   unit.addEventListener('change',()=>{area.disabled=!unit.checked});
