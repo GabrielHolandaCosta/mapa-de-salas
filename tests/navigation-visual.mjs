@@ -29,6 +29,7 @@ try {
       assert.equal(await page.locator('.tour-panel').isVisible(),true);
       await page.locator('.tour-highlight').waitFor({state:'visible'});
       assert.equal(await page.locator('.tour-highlight').isVisible(),true);
+      assert.match(await page.locator('.tour-shade').evaluate(el=>getComputedStyle(el).clipPath),/evenodd/);
       const total=Number((await page.locator('.tour-count').textContent()).match(/DE (\d+)/)[1]);
       for(let i=1;i<total;i++)await page.locator('.tour-next').click();
       assert.match(await page.locator('.tour-panel h2').textContent(),/tema/i);
