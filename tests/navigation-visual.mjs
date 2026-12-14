@@ -21,8 +21,8 @@ try {
     assert.equal(await page.locator('.area-switch').isVisible(),false);
     if(units.includes('MANGABEIRAS') && reception12){
       if(units[0]!=='MANGABEIRAS')await page.locator('[data-unit="MANGABEIRAS"]').click();
-      assert.equal(await page.getByRole('button',{name:'Recepção 1/2'}).isVisible(),true);
-      await page.getByRole('button',{name:'Recepção 1/2'}).click();
+      assert.equal(await page.getByRole('button',{name:'Recepção 1/2, 3º piso'}).isVisible(),true);
+      await page.getByRole('button',{name:'Recepção 1/2, 3º piso'}).click();
       assert.equal(await page.locator('.area-switch').isVisible(),true);
       assert.equal(await page.locator('[data-area="SERVICES"]').isVisible(),true);
       await page.locator('#helpButton').click();
@@ -37,14 +37,14 @@ try {
       assert.equal(await page.locator('.tour-panel').isVisible(),false);
     }
     if(units.includes('MANGABEIRAS') && !reception12){
-      assert.equal(await page.getByRole('button',{name:'Recepção 1/2'}).count(),0);
+      assert.equal(await page.getByRole('button',{name:'Recepção 1/2, 3º piso'}).count(),0);
       assert.equal(await page.locator('.unit-empty').isVisible(),true);
     }
     if(units.includes('GRUTA')){
       await page.locator('[data-unit="GRUTA"]').click();
       assert.equal(await page.locator('.area-switch').isVisible(),false);
       assert.equal(await page.locator('.unit-empty').isVisible(),true);
-      assert.equal(await page.getByRole('button',{name:'Recepção 1/2'}).count(),0);
+      assert.equal(await page.getByRole('button',{name:'Recepção 1/2, 3º piso'}).count(),0);
     }
     await page.close();
   }
@@ -61,7 +61,7 @@ try {
   });
   await page.goto('http://mock.local/');await page.locator('#adminPage:not([hidden])').waitFor();
   await page.getByRole('button',{name:'Ver mapa'}).click();
-  await page.getByRole('button',{name:'Recepção 1/2'}).click();
+  await page.getByRole('button',{name:'Recepção 1/2, 3º piso'}).click();
   assert.equal(await page.locator('#helpButton').isVisible(),true);
   await page.locator('#helpButton').click();
   assert.equal(await page.locator('.tour-panel').isVisible(),true);
@@ -91,7 +91,7 @@ try {
   await page.locator('.preview-form button[type="submit"]').click();
   assert.equal(await page.locator('.preview-banner').isVisible(),true);
   assert.equal(await page.locator('[data-unit="GRUTA"]').count(),0);
-  await page.getByRole('button',{name:'Recepção 1/2'}).click();
+  await page.getByRole('button',{name:'Recepção 1/2, 3º piso'}).click();
   await page.locator('#helpButton').click();
   while(!/Veja os detalhes/.test(await page.locator('.tour-panel h2').textContent()))await page.locator('.tour-next').click();
   assert.equal(await page.locator('#cellDialog').evaluate(dialog=>dialog.open),true);
